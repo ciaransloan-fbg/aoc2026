@@ -25,17 +25,10 @@ fun main() {
                 val matches = result.groups
                 val location = matches["point"]!!.value
                 val coords = Point(matches["x"]!!.value.toInt(), matches["y"]!!.value.toInt())
-                "Found location -> ${location} - ${coords}".println()
                 groups[location] = coords
             }
         }
 
-        fun Point.distanceFrom(other: Point): Point {
-            return Point(
-                (x + other.x) / 2,
-                (y + other.y) / 2
-            )
-        }
         fun mapBetweenPoints() {
             betweenPoints.forEach { result ->
                 val matches = result.groups
@@ -45,7 +38,6 @@ fun main() {
                     val pointB = matches["b"]!!.value.let { groups[it] }
                     if (pointA != null && pointB != null) {
                         val point = pointA.distanceFrom(pointB)
-                        "Found Between -> ${location} - ${point}".println()
                         groups[location] = point
                     }
                 }
@@ -57,15 +49,11 @@ fun main() {
                 val matches = result.groups
                 val location = matches["point"]!!.value
                 val source = matches["source"]!!.value.let { groups[it] }
-                if (location == "X") {
-                    true
-                }
                 if (source != null) {
                     val point = Point(
                         source.x + matches["x"]!!.value.toInt(),
                         source.y + matches["y"]!!.value.toInt()
                     )
-                    "Found Direction -> ${location} - ${point}".println()
                     groups[location] = point
                 }
             }
@@ -103,9 +91,9 @@ fun main() {
     part2(input).println()
 }
 
-sealed interface LocationInstruction {
-
-    data class Coordinates(val point: Point) : LocationInstruction
-
-
+fun Point.distanceFrom(other: Point): Point {
+    return Point(
+        (x + other.x) / 2,
+        (y + other.y) / 2
+    )
 }
